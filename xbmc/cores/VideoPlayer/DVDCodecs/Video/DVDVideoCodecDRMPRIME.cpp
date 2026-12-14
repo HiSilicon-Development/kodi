@@ -363,7 +363,10 @@ bool CDVDVideoCodecDRMPRIME::Open(CDVDStreamInfo& hints, CDVDCodecOptions& optio
   m_pCodecContext->bits_per_coded_sample = hints.bitsperpixel;
   m_pCodecContext->time_base.num = 1;
   m_pCodecContext->time_base.den = DVD_TIME_BASE;
-  m_pCodecContext->thread_count = CServiceBroker::GetCPUInfo()->GetCPUCount();
+  if (pConfig && pConfig->device_type == AV_HWDEVICE_TYPE_V4L2REQUEST)
+    m_pCodecContext->thread_count = 1;
+  else
+    m_pCodecContext->thread_count = CServiceBroker::GetCPUInfo()->GetCPUCount();
 
   if (hints.extradata)
   {
